@@ -221,7 +221,16 @@ async function main() {
   // run even with zero new posts, which would (a) fail the "run it twice,
   // expect no diff" check and (b) make the Action's git-diff-based commit
   // guard fire every night regardless of whether there's anything new.
-  const previous = existsSync(OUTPUT_FILE) ? JSON.parse(readFileSync(OUTPUT_FILE, 'utf8')) : null;
+  // A missing or corrupted previous file is treated as "no previous data"
+  // (so the write proceeds) rather than crashing a run whose fetch itself
+  // succeeded — it's a transient commit/file-content problem to fix, not a
+  // reason to fail the Action.
+  let previous = null;
+  try {
+    if (existsSync(OUTPUT_FILE)) previous = JSON.parse(readFileSync(OUTPUT_FILE, 'utf8'));
+  } catch (error) {
+    console.error('Could not parse existing content/articles.generated.json, will overwrite:', error.message);
+  }
   if (previous && JSON.stringify(previous.articles) === JSON.stringify(articles)) {
     return 0;
   }
