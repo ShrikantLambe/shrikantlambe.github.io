@@ -38,12 +38,18 @@ test('matchMediumToSubstack sets links.medium and mediumPublication by normalize
 });
 
 test('main() leaves the existing generated file in place when both Substack sources fail', async () => {
-  const before = existsSync('content/articles.generated.json') ? readFileSync('content/articles.generated.json', 'utf8') : null;
+  // Resolved the same way main()'s own OUTPUT_FILE is (relative to this
+  // file via import.meta.url, not process.cwd()) so the assertion checks
+  // the actual file main() writes to, regardless of which directory this
+  // test is run from (e.g. `cd scripts && node --test fetch-writing.test.mjs`
+  // vs. running from the repo root).
+  const outputFile = new URL('../content/articles.generated.json', import.meta.url);
+  const before = existsSync(outputFile) ? readFileSync(outputFile, 'utf8') : null;
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () => { throw new Error('network down'); };
   const exitCode = await main();
   globalThis.fetch = originalFetch;
   assert.equal(exitCode, 0);
-  const after = existsSync('content/articles.generated.json') ? readFileSync('content/articles.generated.json', 'utf8') : null;
+  const after = existsSync(outputFile) ? readFileSync(outputFile, 'utf8') : null;
   assert.equal(before, after);
 });

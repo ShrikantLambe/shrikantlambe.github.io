@@ -152,22 +152,26 @@ function parseSubstackRss(xmlText) {
 }
 
 /**
- * Fetches Substack posts via the API, falling back to the RSS feed if the
- * API call fails. Returns null only if both sources fail — that's the
- * fail-soft trigger in main().
+ * Fetches raw Substack posts via the API, falling back to the RSS feed if
+ * the API call fails. Returns null only if both sources fail — that's the
+ * fail-soft trigger in main(). Deliberately returns *raw* posts rather than
+ * mapping them here: mapping (mapSubstackPost) is a separate step the
+ * caller runs outside this try/catch, so a data-shape bug in a post (which
+ * would make mapSubstackPost throw) is not swallowed and misreported as a
+ * network/API failure — it should surface as its own distinct error.
  */
-async function fetchSubstackArticles() {
+async function fetchSubstackPostsRaw() {
   try {
     const res = await fetch(SUBSTACK_API_URL);
     if (!res.ok) throw new Error(`Substack API responded with ${res.status}`);
     const data = await res.json();
-    return (data.posts || []).map(mapSubstackPost);
+    return data.posts || [];
   } catch (apiError) {
     try {
       const res = await fetch(SUBSTACK_FEED_URL);
       if (!res.ok) throw new Error(`Substack feed responded with ${res.status}`);
       const xml = await res.text();
-      return parseSubstackRss(xml).map(mapSubstackPost);
+      return parseSubstackRss(xml);
     } catch (feedError) {
       console.error('Substack API fetch failed:', apiError.message);
       console.error('Substack RSS fallback also failed:', feedError.message);
@@ -202,11 +206,16 @@ async function fetchMediumItems() {
  * touching the existing generated file.
  */
 async function main() {
-  const substackArticles = await fetchSubstackArticles();
-  if (!substackArticles) {
+  const rawPosts = await fetchSubstackPostsRaw();
+  if (!rawPosts) {
     console.error('Both Substack sources failed; leaving content/articles.generated.json untouched.');
     return 0;
   }
+
+  // Mapping runs outside fetchSubstackPostsRaw's try/catch on purpose: if a
+  // post's shape makes mapSubstackPost throw, that's a real bug to fix, not
+  // a transient fetch failure, and must not be masked as one.
+  const substackArticles = rawPosts.map(mapSubstackPost);
 
   const mediumItems = await fetchMediumItems();
   matchMediumToSubstack(substackArticles, mediumItems);
