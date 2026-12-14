@@ -23,3 +23,6 @@ Shrikant_Profile.png
 .claude/
 .playwright-mcp/
 skills-lock.json
+
+# npm dependencies (scripts/ is the only place this repo uses npm)
+node_modules/

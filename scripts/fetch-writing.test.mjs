@@ -1,0 +1,36 @@
+// scripts/fetch-writing.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mapSubstackPost, parseMediumRss, publicationFromUrl, inferTopic, matchMediumToSubstack } from './fetch-writing.mjs';
+
+test('mapSubstackPost maps the fields the pack specifies', () => {
+  const a = mapSubstackPost({ slug: 'foo', title: 'Foo', subtitle: 'Sub', post_date: '2026-12-13T00:00:00Z', wordcount: 1000, cover_image: 'c.png', canonical_url: 'https://x/p/foo', postTags: [{ name: 'Evals' }] });
+  assert.equal(a.id, 'foo');
+  assert.equal(a.date, '2026-12-13');
+  assert.equal(a.links.substack, 'https://x/p/foo');
+});
+
+test('parseMediumRss reads item titles and links from a feed fixture', () => {
+  const xml = `<rss><channel><item><title>Hello World</title><link>https://medium.com/@x/hello-1</link><pubDate>Mon, 01 Dec 2026 00:00:00 GMT</pubDate></item></channel></rss>`;
+  const items = parseMediumRss(xml);
+  assert.equal(items.length, 1);
+  assert.equal(items[0].title, 'Hello World');
+});
+
+test('publicationFromUrl maps known hosts/paths and returns null for the bare profile', () => {
+  assert.equal(publicationFromUrl('https://pub.towardsai.net/foo'), 'Towards AI');
+  assert.equal(publicationFromUrl('https://medium.com/codetodeploy/foo'), 'CodeToDeploy');
+  assert.equal(publicationFromUrl('https://medium.com/@shrikantlambe/foo'), null);
+});
+
+test('inferTopic maps tags to the editable topic map, defaulting to AI tools', () => {
+  assert.equal(inferTopic(['Evals'], {}), 'evals');
+  assert.equal(inferTopic(['Unknown'], {}), 'AI tools');
+});
+
+test('matchMediumToSubstack sets links.medium and mediumPublication by normalized title', () => {
+  const substackItems = [{ id: 'hello-world', title: 'Hello, World!', links: {} }];
+  matchMediumToSubstack(substackItems, [{ title: 'hello world', link: 'https://medium.com/codetodeploy/hello-1?source=x' }]);
+  assert.equal(substackItems[0].links.medium, 'https://medium.com/codetodeploy/hello-1');
+  assert.equal(substackItems[0].mediumPublication, 'CodeToDeploy');
+});
