@@ -456,6 +456,42 @@
   .p-title { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 8px; }
   .p-excerpt { color: var(--fg-2); font-size: 13.5px; line-height: 1.5; }
   @media (max-width: 820px) { .writing-wrap { grid-template-columns: 1fr; gap: 30px; } .nl-card { position: static; } }
+  .writing-main { display: flex; flex-direction: column; }
+
+  /* ---- SERIES SHELF ---- */
+  .series-shelf { display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 44px; }
+  @media (min-width: 1024px) { .series-shelf { grid-template-columns: 1fr 1fr; } }
+
+  .series-card { padding: 28px; background: linear-gradient(180deg,var(--bg-1),var(--bg)); border: 1px solid var(--line); border-radius: 12px; --card-accent: var(--accent); }
+  .series-card[data-accent="secondary"] { --card-accent: var(--blue); }
+
+  .series-eyebrow { font-family: var(--mono); font-size: 11px; color: var(--card-accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+  .series-title { font-size: clamp(19px,2.1vw,25px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 10px; }
+  .series-promise { color: var(--fg-1); font-size: 14px; line-height: 1.6; margin-bottom: 22px; }
+
+  .series-progress { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+  .progress-dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--line-2); background: transparent; }
+  .progress-dot.filled { background: var(--card-accent); border-color: var(--card-accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .progress-dot { transform: scale(0.85); transition: background-color .3s ease, border-color .3s ease, transform .3s var(--ease-spring); }
+    .progress-dot.filled { transform: scale(1); }
+  }
+
+  .stage-track { display: flex; flex-direction: column; gap: 14px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+  .stage-group { display: flex; align-items: flex-start; gap: 14px; }
+  .stage-label { font-family: var(--mono); font-size: 11px; color: var(--fg-2); text-transform: uppercase; letter-spacing: 0.06em; width: 110px; flex-shrink: 0; padding-top: 6px; }
+  .stage-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stage-chip { font-family: var(--mono); font-size: 11.5px; padding: 6px 12px; border-radius: 4px; letter-spacing: -0.01em; display: inline-block; }
+  .stage-chip.published { background: var(--bg-2); border: 1px solid var(--card-accent); color: var(--card-accent); transition: border-color .18s ease, color .18s ease, transform .18s var(--ease-spring); }
+  .stage-chip.published:hover, .stage-chip.published:focus-visible { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+  .stage-chip.muted { background: transparent; border: 1px dashed var(--line-1); color: var(--fg-3); cursor: default; }
+  @media (max-width: 480px) { .stage-group { flex-direction: column; gap: 6px; } .stage-label { width: auto; padding-top: 0; } }
+
+  .series-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .series-ctas .btn { flex: 1 1 200px; justify-content: center; }
+
+  .series-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11.5px; color: var(--fg-2); padding-top: 18px; border-top: 1px solid var(--line); }
+  .series-footer-sep { color: var(--fg-3); }
 
   /* ---- TIMELINE ---- */
   .timeline { display: flex; flex-direction: column; }
@@ -1306,6 +1342,8 @@
         <a href="https://shrikantlambe.substack.com" target="_blank" rel="noopener noreferrer" class="btn primary" style="width:100%;justify-content:center;">Subscribe on Substack <span class="arr">↗</span></a>
         <a href="tdb_semantic_layer_series/index.html" class="btn" style="width:100%;justify-content:center;margin-top:10px;">Read the Semantic Layer series <span class="arr">→</span></a>
       </div>
+      <div class="writing-main">
+      <div id="series-shelf" class="series-shelf" aria-label="Writing series"></div>
       <div class="post-list">
         <a href="https://shrikantlambe.substack.com/p/how-to-build-your-first-claude-skill" target="_blank" rel="noopener noreferrer" class="post">
           <div class="p-top"><span class="p-cat">AI tools</span><span>apr 17, 2026 · 10 min</span></div>
@@ -1382,6 +1420,7 @@
           <div class="p-title">How I Built a GenAI-Powered Executive Summary Generator for Marketing Organizations</div>
           <div class="p-excerpt">4-layer architecture: Semantic → Context/RAG → Insight Engine → LLM Generation. Campaign data to board-ready summaries in 30 seconds.</div>
         </a>
+      </div>
       </div>
     </div>
   </div>
@@ -1578,6 +1617,39 @@
   </div>
 </footer>
 
+<script defer src="lib/writing-data.js"></script>
+<script defer src="lib/writing-render.js"></script>
+<script defer>
+  // Writing section bootstrap: fetch the manual + auto-generated article
+  // indexes and the series list, merge them, and render the series shelf.
+  // content/articles.generated.json may not exist yet (pre-first-Action-run)
+  // or may 404/network-fail — tolerate that the same way Task 2's data layer
+  // already tolerates an empty generated list, rather than letting the raw
+  // fetch() rejection go unhandled.
+  (function () {
+    function renderWritingSection() {
+      Promise.all([
+        fetch('content/articles.json').then((r) => r.json()),
+        fetch('content/articles.generated.json')
+          .catch(() => ({ ok: false }))
+          .then((r) => (r.ok ? r.json() : { articles: [] })),
+        fetch('content/series.json').then((r) => r.json()),
+      ])
+        .then(([manualData, generatedData, seriesData]) => {
+          const seriesList = seriesData.series;
+          const merged = window.Writing.mergeArticles(manualData.articles, generatedData.articles, seriesList);
+          const seriesViews = window.Writing.getSeries(merged, seriesList);
+
+          const seriesShelf = document.getElementById('series-shelf');
+          if (seriesShelf) window.WritingRender.renderSeriesShelf(seriesShelf, seriesViews);
+        })
+        .catch((err) => {
+          console.error('Writing section failed to load:', err);
+        });
+    }
+    renderWritingSection();
+  })();
+</script>
 <script>
   // Scroll progress bar (rAF-throttled, cached scrollHeight, zero-guarded)
   const scrollBar = document.getElementById('scroll-bar');
