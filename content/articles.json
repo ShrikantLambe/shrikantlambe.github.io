@@ -164,6 +164,7 @@
       "id": "salesforce-just-made-itself-headless",
       "title": "Salesforce Just Made Itself Headless. The Real Story Isn't the Agents, It's the Moat.",
       "date": "2026-06-15",
+      "datePrecision": "month",
       "readMinutes": 4,
       "topic": "strategy",
       "summary": "What Salesforce going headless means for platform vendors, and why the moat is context, not agents.",
@@ -488,6 +489,7 @@
       "id": "is-metadata-really-the-new-ai-infrastructure",
       "title": "Is Metadata Really the New AI Infrastructure?",
       "date": "2026-02-17",
+      "datePrecision": "month",
       "topic": "strategy",
       "canonical": "substack",
       "links": {
@@ -501,6 +503,7 @@
       "id": "ai-driven-analytics-experience-design",
       "title": "AI-Driven Analytics: Experience Design for Builders",
       "date": "2026-02-17",
+      "datePrecision": "month",
       "topic": "strategy",
       "canonical": "substack",
       "links": {
@@ -514,6 +517,7 @@
       "id": "the-ai-journey-doesnt-start-with-ai",
       "title": "The AI Journey Doesn't Start With AI",
       "date": "2026-01-01",
+      "datePrecision": "month",
       "readMinutes": 3,
       "topic": "strategy",
       "summary": "For small companies exploring AI, the first question isn't which tool. It's what needs to exist before any tool helps.",
