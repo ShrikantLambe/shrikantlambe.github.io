@@ -6,6 +6,7 @@ import { mapSubstackPost, parseMediumRss, publicationFromUrl, inferTopic, matchM
 test('mapSubstackPost maps the fields the pack specifies', () => {
   const a = mapSubstackPost({ slug: 'foo', title: 'Foo', subtitle: 'Sub', post_date: '2026-12-13T00:00:00Z', wordcount: 1000, cover_image: 'c.png', canonical_url: 'https://x/p/foo', postTags: [{ name: 'Evals' }] });
   assert.equal(a.id, 'foo');
+  assert.equal(a.title, 'Foo');
   assert.equal(a.date, '2026-12-13');
   assert.equal(a.links.substack, 'https://x/p/foo');
 });

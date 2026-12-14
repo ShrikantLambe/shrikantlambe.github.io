@@ -28,6 +28,7 @@ const DEFAULT_TOPIC = 'AI tools';
 function mapSubstackPost(raw) {
   return {
     id: raw.slug,
+    title: raw.title,
     date: raw.post_date.slice(0, 10),
     summary: raw.subtitle || raw.description,
     coverImage: raw.cover_image,
