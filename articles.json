@@ -1,0 +1,529 @@
+{
+  "_note": "Seed inventory compiled 2026-12-14 from Substack API, Medium RSS, and LinkedIn articles/newsletter. Items with 'verify' need a human check. 'coming-soon' Substack placeholder intentionally excluded.",
+  "articles": [
+    {
+      "id": "right-answer-failed-eval-answer-keys",
+      "title": "Right Answer, Failed Eval: Answer Keys That Can't Go Stale",
+      "date": "2026-12-13",
+      "readMinutes": 12,
+      "topic": "evals",
+      "summary": "Your agent can be right and still fail the test when the answer key was typed in weeks ago. How to build answer keys that stay current.",
+      "series": "agentic-evals",
+      "part": 5,
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/right-answer-failed-eval-answer-keys",
+        "medium": "https://medium.com/codetodeploy/right-answer-failed-eval-answer-keys-that-cant-go-stale-cfc6b03de1f3",
+        "linkedin": "https://www.linkedin.com/pulse/right-answer-failed-eval-keys-cant-go-stale-shrikant-lambe-qejyc/"
+      },
+      "mediumPublication": "CodeToDeploy",
+      "alreadyOnSite": false,
+      "featured": false
+    },
+    {
+      "id": "one-word-two-metrics-routing-evals",
+      "title": "One Word, Two Metrics: Routing Evals That Keep Your AI Agent on the Right Tools",
+      "date": "2026-12-11",
+      "readMinutes": 12,
+      "topic": "evals",
+      "summary": "Why a Cortex agent's instructions and tool descriptions are code, and how to write routing rules you can test.",
+      "series": "agentic-evals",
+      "part": 4,
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/one-word-two-metrics-routing-evals",
+        "medium": "https://pub.towardsai.net/one-word-two-metrics-routing-evals-that-keep-your-ai-agent-on-the-right-tool-33d3d9696ae7",
+        "linkedin": "https://www.linkedin.com/pulse/one-word-two-metrics-routing-evals-keep-your-ai-agent-shrikant-lambe-hut5c/"
+      },
+      "mediumPublication": "Towards AI",
+      "alreadyOnSite": false,
+      "featured": false
+    },
+    {
+      "id": "building-loanlens-a-fintech-portfolio",
+      "title": "Building LoanLens: A Fintech Portfolio Intelligence Platform",
+      "date": "2026-10-26",
+      "readMinutes": 11,
+      "topic": "data engineering",
+      "summary": "Python, dbt Core, DuckDB, Snowflake, Claude and Streamlit: building an SPV monitoring and investor memo platform end to end.",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/building-loanlens-a-fintech-portfolio"
+      },
+      "alreadyOnSite": false,
+      "featured": false
+    },
+    {
+      "id": "evals-for-the-semantic-layer-under",
+      "title": "Evals for the Semantic Layer Under Your AI Agent: Test the Metric Before the Model",
+      "date": "2026-10-23",
+      "readMinutes": 7,
+      "topic": "evals",
+      "summary": "Why the semantic view is a contract, and how to test governed metrics directly before any agent touches them.",
+      "series": "agentic-evals",
+      "part": 3,
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/evals-for-the-semantic-layer-under",
+        "medium": "https://medium.com/data-science-collective/evals-for-the-semantic-layer-under-your-ai-agent-test-the-metric-before-the-model-c9d5587895b4",
+        "linkedin": "https://www.linkedin.com/pulse/evals-semantic-layer-under-your-ai-agent-test-metric-before-lambe-rolvc/"
+      },
+      "mediumPublication": "Data Science Collective",
+      "alreadyOnSite": false,
+      "featured": false
+    },
+    {
+      "id": "garbage-in-perfect-score-out-why",
+      "title": "Garbage In, Perfect Score Out: Why Agent Evals Start With Your Data",
+      "date": "2026-10-12",
+      "readMinutes": 9,
+      "topic": "evals",
+      "summary": "Why the first eval you write should test the data, not the agent, and how to wire data checks in before anything else.",
+      "series": "agentic-evals",
+      "part": 2,
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/garbage-in-perfect-score-out-why",
+        "medium": "https://medium.com/codetodeploy/garbage-in-perfect-score-out-why-agent-evals-start-with-your-data-1535a25725c0",
+        "linkedin": "https://www.linkedin.com/pulse/garbage-perfect-score-out-why-agent-evals-start-your-data-lambe-tc8kc/"
+      },
+      "mediumPublication": "CodeToDeploy",
+      "alreadyOnSite": false,
+      "featured": false,
+      "verify": "Owner was interviewed by The Data Wire about this article (Oct 2026). Add a 'Featured in The Data Wire' badge with a link ONLY if the owner supplies a published URL."
+    },
+    {
+      "id": "a-wrong-number-looks-exactly-like",
+      "title": "A Wrong Number Looks Exactly Like a Right One: Why Your AI Agent Needs Evals Before Launch",
+      "date": "2026-10-10",
+      "readMinutes": 8,
+      "topic": "evals",
+      "summary": "Why evals come first, the architecture that makes them work, and a process you can start this week.",
+      "series": "agentic-evals",
+      "part": 1,
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/a-wrong-number-looks-exactly-like",
+        "medium": "https://pub.towardsai.net/a-wrong-number-looks-exactly-like-a-right-one-why-your-ai-agent-needs-evals-before-launch-eb86c568de28",
+        "linkedin": "https://www.linkedin.com/pulse/wrong-number-looks-exactly-like-right-one-why-your-ai-shrikant-lambe-luebc/"
+      },
+      "mediumPublication": "Towards AI",
+      "alreadyOnSite": false,
+      "featured": false
+    },
+    {
+      "id": "i-skipped-the-vector-database-and",
+      "title": "I Skipped the Vector Database and the Orchestration Framework. The Agent Still Didn't Hallucinate.",
+      "date": "2026-09-05",
+      "readMinutes": 3,
+      "topic": "agents",
+      "summary": "A RAG agent built with Google's Agent Development Kit whose best feature is what it refuses to do.",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/i-skipped-the-vector-database-and",
+        "medium": "https://ai.plainenglish.io/i-skipped-the-vector-database-and-the-orchestration-framework-the-agent-still-didnt-hallucinate-7ee57c68ff43",
+        "linkedin": "https://www.linkedin.com/pulse/i-skipped-vector-database-orchestration-framework-agent-lambe-jauhc/"
+      },
+      "mediumPublication": "AI in Plain English",
+      "alreadyOnSite": false,
+      "featured": false
+    },
+    {
+      "id": "i-built-an-agent-that-runs-a-familys",
+      "title": "I Built an Agent That Runs a Family's Week, in an Hour at Google Cloud's Build with Gemini Event",
+      "date": "2026-08-15",
+      "readMinutes": 7,
+      "topic": "agents",
+      "summary": "A one-day build at Google Cloud's Build with Gemini event in Sunnyvale: an agent that plans a family's week.",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/i-built-an-agent-that-runs-a-familys",
+        "medium": "https://medium.com/@shrikantlambe/i-built-an-agent-that-runs-a-familys-week-in-an-hour-at-google-cloud-s-build-with-gemini-event-99fc440b63e3",
+        "linkedin": "https://www.linkedin.com/pulse/i-built-agent-runs-familys-week-hour-google-clouds-build-lambe-nx2ac/"
+      },
+      "alreadyOnSite": false,
+      "featured": false
+    },
+    {
+      "id": "your-old-dashboard-is-the-best-test",
+      "title": "Your Old Dashboard Is the Best Test Suite Your AI Agent Will Ever Have",
+      "date": "2026-07-31",
+      "readMinutes": 7,
+      "topic": "evals",
+      "summary": "How a Tableau dashboard export became a repeatable, self-grading test suite for a Snowflake Cortex agent.",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/your-old-dashboard-is-the-best-test",
+        "medium": "https://medium.com/@shrikantlambe/your-old-dashboard-is-the-best-test-suite-your-ai-agent-will-ever-have-6a0f9ea1eb3e",
+        "linkedin": "https://www.linkedin.com/pulse/your-old-dashboard-best-test-suite-ai-agent-ever-have-shrikant-lambe-lqrvc/"
+      },
+      "alreadyOnSite": false,
+      "featured": true
+    },
+    {
+      "id": "salesforce-just-made-itself-headless",
+      "title": "Salesforce Just Made Itself Headless. The Real Story Isn't the Agents, It's the Moat.",
+      "date": "2026-06-15",
+      "readMinutes": 4,
+      "topic": "strategy",
+      "summary": "What Salesforce going headless means for platform vendors, and why the moat is context, not agents.",
+      "canonical": "linkedin",
+      "links": {
+        "linkedin": "https://www.linkedin.com/pulse/salesforce-just-made-itself-headless-real-story-isnt-agents-lambe-2ppyc/"
+      },
+      "alreadyOnSite": false,
+      "featured": false,
+      "verify": "LinkedIn-only. Exact publish date not confirmed (between May 18 and Jul 31, 2026). Confirm with owner."
+    },
+    {
+      "id": "what-if-your-dashboard-could-worry",
+      "title": "What If Your Dashboard Could Worry Before You Did?",
+      "date": "2026-05-18",
+      "readMinutes": 4,
+      "topic": "agents",
+      "summary": "A thought experiment on adding reasoning to BI systems, starting from an ETL job that silently processes zero rows.",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/what-if-your-dashboard-could-worry",
+        "medium": "https://ai.plainenglish.io/what-if-your-dashboard-could-worry-before-you-did-8431cac97245",
+        "linkedin": "https://www.linkedin.com/pulse/what-your-dashboard-could-worry-before-you-did-shrikant-lambe-fd1rc/"
+      },
+      "mediumPublication": "AI in Plain English",
+      "alreadyOnSite": false,
+      "featured": false
+    },
+    {
+      "id": "the-risk-of-ai-in-your-data-org",
+      "title": "The Risk of AI in Your Data Org Isn't the Model",
+      "date": "2026-05-18",
+      "readMinutes": 2,
+      "topic": "semantic layer",
+      "summary": "The series capstone: the real AI risk is the definitions underneath the model, and that no one owns the semantic layer it reads from.",
+      "series": "semantic-layer",
+      "part": 8,
+      "canonical": "linkedin",
+      "links": {
+        "linkedin": "https://www.linkedin.com/pulse/risk-ai-your-data-org-isnt-model-shrikant-lambe-uhosc/"
+      },
+      "alreadyOnSite": false,
+      "featured": false,
+      "verify": "LinkedIn-only. Date read from the LinkedIn article page; confirm."
+    },
+    {
+      "id": "semantic-layer-who-owns-the-numbers",
+      "title": "Semantic Layer: Who Owns the Numbers?",
+      "date": "2026-05-14",
+      "readMinutes": 9,
+      "topic": "semantic layer",
+      "summary": "Governance, ownership and data contracts at semantic layer scale.",
+      "series": "semantic-layer",
+      "part": 7,
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/semantic-layer-who-owns-the-numbers",
+        "medium": "https://medium.com/codetodeploy/semantic-layer-who-owns-the-numbers-08fba0408f4e",
+        "linkedin": "https://www.linkedin.com/pulse/semantic-layer-who-owns-numbers-shrikant-lambe-f4aec/"
+      },
+      "mediumPublication": "CodeToDeploy",
+      "alreadyOnSite": false,
+      "featured": false
+    },
+    {
+      "id": "i-used-ai-to-teach-my-daughter-ai",
+      "title": "I Used AI to Teach My Daughter AI",
+      "date": "2026-05-06",
+      "readMinutes": 3,
+      "topic": "AI tools",
+      "summary": "My seven-year-old asked a question I couldn't answer, so we learned it together with AI.",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/i-used-ai-to-teach-my-daughter-ai",
+        "linkedin": "https://www.linkedin.com/pulse/i-used-ai-teach-my-daughter-shrikant-lambe-ljufc/"
+      },
+      "alreadyOnSite": false,
+      "featured": false
+    },
+    {
+      "id": "the-semantic-layer-lets-build-it",
+      "title": "The Semantic Layer: Let's Build It",
+      "date": "2026-05-04",
+      "topic": "semantic layer",
+      "summary": "From raw schema to a working semantic layer, step by step, with the pitfalls that cost teams a week.",
+      "series": "semantic-layer",
+      "part": 6,
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/the-semantic-layer-lets-build-it",
+        "linkedin": "https://www.linkedin.com/pulse/semantic-layer-lets-build-shrikant-lambe-hztac/"
+      },
+      "alreadyOnSite": false,
+      "featured": false,
+      "verify": "readMinutes unknown; compute from Substack wordcount at build time."
+    },
+    {
+      "id": "how-to-build-your-first-claude-skill",
+      "title": "How to Build Your First Claude Skill in 10 Minutes",
+      "date": "2026-04-17",
+      "readMinutes": 10,
+      "topic": "AI tools",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/how-to-build-your-first-claude-skill",
+        "linkedin": "https://www.linkedin.com/pulse/how-build-your-first-claude-skill-10-minutes-shrikant-lambe-nj8qc/"
+      },
+      "alreadyOnSite": true,
+      "featured": false
+    },
+    {
+      "id": "the-semantic-layer-honest-tool-guide",
+      "title": "The Semantic Layer: Honest Tool Guide",
+      "date": "2026-04-14",
+      "readMinutes": 11,
+      "topic": "semantic layer",
+      "series": "semantic-layer",
+      "part": 5,
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/the-semantic-layer-honest-tool-guide",
+        "linkedin": "https://www.linkedin.com/pulse/semantic-layer-honest-toolguide-shrikant-lambe-kyfac/"
+      },
+      "alreadyOnSite": true,
+      "featured": false
+    },
+    {
+      "id": "agentic-data-infrastructure-i-built",
+      "title": "Agentic Data Infrastructure: I Built a Self-Healing Data Pipeline System",
+      "date": "2026-04-07",
+      "readMinutes": 13,
+      "topic": "agents",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/agentic-data-infrastructure-i-built",
+        "linkedin": "https://www.linkedin.com/pulse/agentic-data-infrastructure-i-built-self-healing-pipeline-lambe-4zqyc/"
+      },
+      "alreadyOnSite": true,
+      "featured": false
+    },
+    {
+      "id": "the-semantic-layer-define-it-once",
+      "title": "The Semantic Layer: Define It Once. Mean It Everywhere.",
+      "date": "2026-04-01",
+      "readMinutes": 9,
+      "topic": "semantic layer",
+      "series": "semantic-layer",
+      "part": 4,
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/the-semantic-layer-define-it-once",
+        "linkedin": "https://www.linkedin.com/pulse/semantic-layer-define-once-mean-everywhere-shrikant-lambe-dsygc/"
+      },
+      "alreadyOnSite": true,
+      "featured": false
+    },
+    {
+      "id": "the-semantic-layer-which-flavor-fits",
+      "title": "The Semantic Layer: Which Flavor Fits?",
+      "date": "2026-03-26",
+      "readMinutes": 8,
+      "topic": "semantic layer",
+      "series": "semantic-layer",
+      "part": 3,
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/the-semantic-layer-which-flavor-fits",
+        "linkedin": "https://www.linkedin.com/pulse/semantic-layer-which-flavor-fits-shrikant-lambe-aruye/"
+      },
+      "alreadyOnSite": true,
+      "featured": false
+    },
+    {
+      "id": "why-now",
+      "title": "The Semantic Layer: Why Now?",
+      "date": "2026-03-24",
+      "readMinutes": 7,
+      "topic": "semantic layer",
+      "series": "semantic-layer",
+      "part": 2,
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/why-now",
+        "linkedin": "https://www.linkedin.com/pulse/why-now-shrikant-lambe-pj1mc/"
+      },
+      "alreadyOnSite": true,
+      "featured": false
+    },
+    {
+      "id": "the-semantic-layer-your-datas-translator",
+      "title": "The Semantic Layer: Your Data's Translator for the Real World",
+      "date": "2026-03-17",
+      "readMinutes": 8,
+      "topic": "semantic layer",
+      "series": "semantic-layer",
+      "part": 1,
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/the-semantic-layer-your-datas-translator",
+        "linkedin": "https://www.linkedin.com/pulse/semantic-layer-your-datas-translator-real-world-shrikant-lambe-ozzmc/"
+      },
+      "alreadyOnSite": true,
+      "featured": false
+    },
+    {
+      "id": "i-built-an-growth-intelligence-agent",
+      "title": "I Built a Growth Intelligence Agent That Acts as a Virtual Revenue Analyst",
+      "date": "2026-03-12",
+      "readMinutes": 12,
+      "topic": "agents",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/i-built-an-growth-intelligence-agent",
+        "linkedin": "https://www.linkedin.com/pulse/i-built-growth-intelligence-agent-acts-virtual-analyst-shrikant-lambe-u2c5c/"
+      },
+      "alreadyOnSite": true,
+      "featured": false
+    },
+    {
+      "id": "what-it-actually-takes-to-run-ai",
+      "title": "What It Actually Takes to Run AI Natively Inside a Data Warehouse",
+      "date": "2026-03-10",
+      "readMinutes": 10,
+      "topic": "enterprise AI",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/what-it-actually-takes-to-run-ai",
+        "linkedin": "https://www.linkedin.com/pulse/what-actually-takes-run-ai-natively-inside-data-warehouse-lambe-chdac/"
+      },
+      "alreadyOnSite": true,
+      "featured": false
+    },
+    {
+      "id": "how-i-built-a-production-grade-real",
+      "title": "How I Built a Production-Grade Real-Time Retail Sales Dashboard",
+      "date": "2026-03-09",
+      "readMinutes": 11,
+      "topic": "data engineering",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/how-i-built-a-production-grade-real"
+      },
+      "alreadyOnSite": true,
+      "featured": false,
+      "verify": "Title truncated during capture; keep the title already on the site."
+    },
+    {
+      "id": "how-i-turned-a-traditional-churn",
+      "title": "How I Turned a Traditional Churn Prediction Model into an AI-Powered Decision Copilot",
+      "date": "2026-03-03",
+      "readMinutes": 14,
+      "topic": "ML + LLMs",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/how-i-turned-a-traditional-churn",
+        "linkedin": "https://www.linkedin.com/pulse/how-i-turned-traditional-churn-prediction-model-ai-powered-lambe-xpcuc/"
+      },
+      "alreadyOnSite": true,
+      "featured": false
+    },
+    {
+      "id": "how-i-built-a-genai-powered-executive",
+      "title": "How I Built a GenAI-Powered Executive Summary Generator for Marketing Organizations",
+      "date": "2025-12-01",
+      "readMinutes": 9,
+      "topic": "GenAI",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/how-i-built-a-genai-powered-executive",
+        "linkedin": "https://www.linkedin.com/pulse/how-i-built-genai-powered-executive-summary-generator-shrikant-lambe-7scnc/"
+      },
+      "alreadyOnSite": true,
+      "featured": false,
+      "verify": "Site shows 'dec 2025' (original publish); Substack import is dated 2026-02-20. Keep the site's date."
+    },
+    {
+      "id": "from-dashboards-to-dialogues-what",
+      "title": "From Dashboards to Dialogues: What Building a Simple Chatbot Taught Me",
+      "date": "2026-02-16",
+      "readMinutes": 9,
+      "topic": "GenAI",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/from-dashboards-to-dialogues-what",
+        "linkedin": "https://www.linkedin.com/pulse/from-bi-ai-my-first-lightweight-chatbot-build-what-taught-lambe-zvydc/"
+      },
+      "alreadyOnSite": true,
+      "featured": false,
+      "verify": "Site currently links Medium for this; keep the site's existing Medium URL in links.medium."
+    },
+    {
+      "id": "from-data-driven-to-ai-driven-decision",
+      "title": "From Data-Driven to AI-Driven Decision Making",
+      "date": "2026-01-24",
+      "readMinutes": 8,
+      "topic": "strategy",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/from-data-driven-to-ai-driven-decision",
+        "linkedin": "https://www.linkedin.com/pulse/from-data-driven-ai-driven-decision-making-shrikant-lambe-lr1lc/"
+      },
+      "alreadyOnSite": true,
+      "featured": false,
+      "verify": "Keep the site's existing Medium URL in links.medium."
+    },
+    {
+      "id": "why-ai-wont-fix-your-messy-metrics",
+      "title": "Why AI Won't Fix Your Messy Metrics (and Might Make Them Worse)",
+      "date": "2026-01-13",
+      "readMinutes": 7,
+      "topic": "strategy",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/why-ai-wont-fix-your-messy-metrics",
+        "linkedin": "https://www.linkedin.com/pulse/why-ai-wont-fix-your-messy-metrics-might-make-themworse-lambe-u5nlc/"
+      },
+      "alreadyOnSite": true,
+      "featured": false,
+      "verify": "Keep the site's existing Medium URL in links.medium."
+    },
+    {
+      "id": "is-metadata-really-the-new-ai-infrastructure",
+      "title": "Is Metadata Really the New AI Infrastructure?",
+      "date": "2026-02-17",
+      "topic": "strategy",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/is-metadata-really-the-new-ai-infrastructure"
+      },
+      "alreadyOnSite": false,
+      "featured": false,
+      "verify": "Imported to Substack 2026-02-17; original date and exact title unconfirmed. Archive only."
+    },
+    {
+      "id": "ai-driven-analytics-experience-design",
+      "title": "AI-Driven Analytics: Experience Design for Builders",
+      "date": "2026-02-17",
+      "topic": "strategy",
+      "canonical": "substack",
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/ai-driven-analytics-experience-design"
+      },
+      "alreadyOnSite": false,
+      "featured": false,
+      "verify": "Imported to Substack 2026-02-17; original date and exact title unconfirmed. Archive only."
+    },
+    {
+      "id": "the-ai-journey-doesnt-start-with-ai",
+      "title": "The AI Journey Doesn't Start With AI",
+      "date": "2026-01-01",
+      "readMinutes": 3,
+      "topic": "strategy",
+      "summary": "For small companies exploring AI, the first question isn't which tool. It's what needs to exist before any tool helps.",
+      "canonical": "linkedin",
+      "links": {
+        "linkedin": "https://www.linkedin.com/pulse/ai-journey-doesnt-start-shrikant-lambe-5wvcc/"
+      },
+      "alreadyOnSite": false,
+      "featured": false,
+      "verify": "LinkedIn-only article; publish date unknown (placeholder). Confirm with owner."
+    }
+  ]
+}
