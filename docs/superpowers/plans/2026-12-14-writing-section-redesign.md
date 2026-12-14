@@ -499,7 +499,6 @@ EOF
 
 **Files:**
 - Modify: `index.html`
-- Modify: `lib/writing-data.js` (already has `resolveTopicFilter` from Task 2 — add `getTopicFromUrl`/`setTopicInUrl` only if they need to be pure/testable; the DOM-touching parts go in `lib/writing-render.js`)
 - Modify: `lib/writing-render.js` (add `renderArchive`)
 - Modify: `styles.css` / inline block
 
