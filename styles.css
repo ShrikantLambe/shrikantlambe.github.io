@@ -383,7 +383,7 @@ section.about { padding: 100px 0 80px; border-top: 1px solid var(--line); margin
 .nl-stat .l { font-size: 11px; color: var(--fg-2); margin-top: 2px; }
 
 .post-list { display: flex; flex-direction: column; }
-.post { padding: 24px 0; border-top: 1px solid var(--line); display: block; transition: padding-left .2s; }
+.post { padding: 24px 0; border-top: 1px solid var(--line); display: block; cursor: pointer; transition: padding-left .2s; }
 .post:first-child { border-top: none; padding-top: 0; }
 .post:hover { padding-left: 10px; }
 .p-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--fg-2); margin-bottom: 8px; }
