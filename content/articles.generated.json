@@ -1,0 +1,395 @@
+{
+  "generated_at": "2026-12-14T21:59:11.121Z",
+  "articles": [
+    {
+      "id": "right-answer-failed-eval-answer-keys",
+      "title": "Right Answer, Failed Eval: Answer Keys That Can't Go Stale",
+      "date": "2026-12-13",
+      "summary": "Part 5 of 6: Building Agentic Evals on Snowflake. Your agent can be right and still fail the test, if the answer key was typed in weeks ago.",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!i4dB!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e076fef-ef6e-4170-85db-b86c59922bea_1920x1080.png",
+      "wordcount": 2833,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/right-answer-failed-eval-answer-keys",
+        "medium": "https://medium.com/codetodeploy/right-answer-failed-eval-answer-keys-that-cant-go-stale-cfc6b03de1f3"
+      },
+      "mediumPublication": "CodeToDeploy",
+      "topic": "evals"
+    },
+    {
+      "id": "one-word-two-metrics-routing-evals",
+      "title": "One Word, Two Metrics: Routing Evals That Keep Your AI Agent on the Right Tools",
+      "date": "2026-12-11",
+      "summary": "Part 4 of 6: Building Agentic Evals on Snowflake. Why a Cortex agent’s instructions and tool descriptions are code, how to write routing rules that are hard to misread, and how to test tool choice wit",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!NU5n!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff5ee87f6-f9fa-45d7-89f8-105ca7169ab0_1920x1080.png",
+      "wordcount": 2755,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/one-word-two-metrics-routing-evals"
+      },
+      "topic": "AI tools"
+    },
+    {
+      "id": "building-loanlens-a-fintech-portfolio",
+      "title": "Building LoanLens: A Fintech Portfolio Intelligence Platform",
+      "date": "2026-10-26",
+      "summary": "Python · dbt Core · DuckDB · Snowflake · Claude Sonnet 4 · Streamlit · WeasyPrint",
+      "coverImage": null,
+      "wordcount": 2523,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/building-loanlens-a-fintech-portfolio"
+      },
+      "topic": "AI tools"
+    },
+    {
+      "id": "evals-for-the-semantic-layer-under",
+      "title": "Evals for the Semantic Layer Under Your AI Agent : Test the Metric Before the Model ",
+      "date": "2026-10-23",
+      "summary": "Part 3 of 6: Building Agentic Evals on Snowflake. Why the semantic view is a contract, how to test governed metrics directly before any agent touches them, and how to keep verified queries from gradin",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!Y0yo!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Febd7e163-0e14-4158-8115-db1121eb2f90_1920x1080.png",
+      "wordcount": 1632,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/evals-for-the-semantic-layer-under",
+        "medium": "https://medium.com/data-science-collective/evals-for-the-semantic-layer-under-your-ai-agent-test-the-metric-before-the-model-c9d5587895b4"
+      },
+      "mediumPublication": "Data Science Collective",
+      "topic": "evals"
+    },
+    {
+      "id": "garbage-in-perfect-score-out-why",
+      "title": "Garbage In, Perfect Score Out: Why Agent Evals Start With Your Data",
+      "date": "2026-10-12",
+      "summary": "Part 2 of 6 : Building Agentic Evals on Snowflake. Why the first eval you write should test the data, not the agent, and how to wire a data gate in front of every eval run.",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!82AJ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1c4f8fb8-36b1-405c-92d7-6eb75d5c0b51_1920x1080.png",
+      "wordcount": 2119,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/garbage-in-perfect-score-out-why",
+        "medium": "https://medium.com/codetodeploy/garbage-in-perfect-score-out-why-agent-evals-start-with-your-data-1535a25725c0"
+      },
+      "mediumPublication": "CodeToDeploy",
+      "topic": "AI tools"
+    },
+    {
+      "id": "a-wrong-number-looks-exactly-like",
+      "title": "A Wrong Number Looks Exactly Like a Right One: Why Your AI Agent Needs Evals Before Launch",
+      "date": "2026-10-10",
+      "summary": "Part 1 of 6: Building Agentic Evals on Snowflake. Why evals come first, the architecture that makes them work, and a process you can start this week.",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!Yskr!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa1060b6b-e66e-4d88-9dbb-00087318df95_1920x1080.png",
+      "wordcount": 1902,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/a-wrong-number-looks-exactly-like",
+        "medium": "https://pub.towardsai.net/a-wrong-number-looks-exactly-like-a-right-one-why-your-ai-agent-needs-evals-before-launch-eb86c568de28"
+      },
+      "mediumPublication": "Towards AI",
+      "topic": "evals"
+    },
+    {
+      "id": "i-skipped-the-vector-database-and",
+      "title": "I skipped the vector database and the orchestration framework. The agent still didn't hallucinate.",
+      "date": "2026-09-05",
+      "summary": "RAG chatbot with Google Development Kit",
+      "coverImage": null,
+      "wordcount": 681,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/i-skipped-the-vector-database-and",
+        "medium": "https://ai.plainenglish.io/i-skipped-the-vector-database-and-the-orchestration-framework-the-agent-still-didnt-hallucinate-7ee57c68ff43"
+      },
+      "mediumPublication": "AI in Plain English",
+      "topic": "AI tools"
+    },
+    {
+      "id": "i-built-an-agent-that-runs-a-familys",
+      "title": "I Built an Agent That Runs a Family's Week - in an Hour at Google Cloud's \"Build with Gemini\" event",
+      "date": "2026-08-15",
+      "summary": "Yesterday I spent the day at Google Cloud’s Build with Gemini event at the Google Event Center in Sunnyvale.",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!kjSu!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1378461d-878a-4a64-9d0a-32e45c84b62c_2394x1284.png",
+      "wordcount": 1631,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/i-built-an-agent-that-runs-a-familys",
+        "medium": "https://medium.com/@shrikantlambe/i-built-an-agent-that-runs-a-familys-week-in-an-hour-at-google-cloud-s-build-with-gemini-event-99fc440b63e3"
+      },
+      "mediumPublication": null,
+      "topic": "agents"
+    },
+    {
+      "id": "your-old-dashboard-is-the-best-test",
+      "title": "Your Old Dashboard Is the Best Test Suite Your AI Agent Will Ever Have",
+      "date": "2026-07-31",
+      "summary": "How I turned a Tableau dashboard export into a repeatable, self-grading test suite for a Snowflake Cortex agent. Every run tells me what broke and what to fix next.",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!T_C4!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F13e9b894-844a-41ef-b858-ffea47073803_2398x1256.png",
+      "wordcount": 1702,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/your-old-dashboard-is-the-best-test",
+        "medium": "https://medium.com/@shrikantlambe/your-old-dashboard-is-the-best-test-suite-your-ai-agent-will-ever-have-6a0f9ea1eb3e"
+      },
+      "mediumPublication": null,
+      "topic": "semantic layer"
+    },
+    {
+      "id": "what-if-your-dashboard-could-worry",
+      "title": "What If Your Dashboard Could Worry Before You Did?",
+      "date": "2026-05-18",
+      "summary": "A thought experiment on adding reasoning to BI systems.",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!MH5f!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F94c2491c-8979-4b77-a9bc-99c19f2ca8bd_1536x1024.png",
+      "wordcount": 879,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/what-if-your-dashboard-could-worry",
+        "medium": "https://ai.plainenglish.io/what-if-your-dashboard-could-worry-before-you-did-8431cac97245"
+      },
+      "mediumPublication": "AI in Plain English",
+      "topic": "AI tools"
+    },
+    {
+      "id": "semantic-layer-who-owns-the-numbers",
+      "title": "Semantic Layer: \"Who owns the numbers?\"",
+      "date": "2026-05-14",
+      "summary": "Governance, ownership, and data contracts at semantic layer scale",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!ubat!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8f1912f2-b4a6-4aec-980b-ac5849424ff5_1680x877.png",
+      "wordcount": 2079,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/semantic-layer-who-owns-the-numbers",
+        "medium": "https://medium.com/codetodeploy/semantic-layer-who-owns-the-numbers-08fba0408f4e"
+      },
+      "mediumPublication": "CodeToDeploy",
+      "topic": "data engineering"
+    },
+    {
+      "id": "i-used-ai-to-teach-my-daughter-ai",
+      "title": "I used AI to teach my daughter AI",
+      "date": "2026-05-06",
+      "summary": "My 7-Year-Old Asked Me a Question I Couldn’t Answer.",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!EM-W!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd7a31175-e186-4a7c-a45d-302c69358f13_1536x1024.png",
+      "wordcount": 582,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/i-used-ai-to-teach-my-daughter-ai"
+      },
+      "topic": "AI tools"
+    },
+    {
+      "id": "the-semantic-layer-lets-build-it",
+      "title": "The Semantic Layer: Lets Build it",
+      "date": "2026-05-04",
+      "summary": "From raw schema to working semantic layer - with the pitfalls nobody warns you about",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!wgok!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fefe196da-52b1-467e-805b-01cc2319b1b7_1440x760.png",
+      "wordcount": 1351,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/the-semantic-layer-lets-build-it"
+      },
+      "topic": "data engineering"
+    },
+    {
+      "id": "how-to-build-your-first-claude-skill",
+      "title": "How to Build Your First Claude Skill in 10 Minutes",
+      "date": "2026-04-17",
+      "summary": "You don’t need to build an agent. You don’t need to wire up tools. You just need a Markdown file and a checklist you’re tired of repeating.",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!Zgh3!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9c5ae4f9-9a14-43d1-8cba-35443266f81b_1448x890.png",
+      "wordcount": 2073,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/how-to-build-your-first-claude-skill"
+      },
+      "topic": "data engineering"
+    },
+    {
+      "id": "the-semantic-layer-honest-tool-guide",
+      "title": "The Semantic Layer: Honest tool guide",
+      "date": "2026-04-14",
+      "summary": "dbt, Cube, AtScale, Looker, and the platform-native options - assessed without vendor influence",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!JWQS!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fca1f7577-90bf-45c2-b7a8-306536a5b52a_1440x766.png",
+      "wordcount": 1641,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/the-semantic-layer-honest-tool-guide"
+      },
+      "topic": "data engineering"
+    },
+    {
+      "id": "agentic-data-infrastructure-i-built",
+      "title": "Agentic Data Infrastructure: I Built a Self-Healing Data Pipeline System. ",
+      "date": "2026-04-07",
+      "summary": "Here's What Five AI Agents Actually Do.",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!qBks!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa2ccfeac-9c7e-433e-8836-a917295f0966_1924x958.png",
+      "wordcount": 1903,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/agentic-data-infrastructure-i-built"
+      },
+      "topic": "data engineering"
+    },
+    {
+      "id": "the-semantic-layer-define-it-once",
+      "title": "The Semantic Layer: Define it once. Mean it everywhere.",
+      "date": "2026-04-01",
+      "summary": "How to design a semantic model your whole organization actually agrees on.",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!-zg5!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbb5f4fb3-9d7a-4ff5-adbe-3dce56f64140_1440x754.png",
+      "wordcount": 1808,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/the-semantic-layer-define-it-once"
+      },
+      "topic": "data engineering"
+    },
+    {
+      "id": "the-semantic-layer-which-flavor-fits",
+      "title": "The Semantic Layer: Which flavor fits?",
+      "date": "2026-03-26",
+      "summary": "A decision framework for choosing the right semantic layer type - before you build the wrong one",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!HKOC!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F250ccbe6-1e6a-4bc8-b115-bb44955629ee_1450x756.png",
+      "wordcount": 1326,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/the-semantic-layer-which-flavor-fits"
+      },
+      "topic": "data engineering"
+    },
+    {
+      "id": "why-now",
+      "title": "The Semantic Layer: Why now ?",
+      "date": "2026-03-24",
+      "summary": "Three forces making the semantic layer unavoidable in 2026",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!nuQB!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa6fef7c9-3cd5-487f-a488-dd396a425634_1444x754.png",
+      "wordcount": 924,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/why-now"
+      },
+      "topic": "data engineering"
+    },
+    {
+      "id": "the-semantic-layer-your-datas-translator",
+      "title": "The Semantic Layer: Your Data's Translator for the Real World",
+      "date": "2026-03-17",
+      "summary": "A Practical Guide for Data Professionals",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!H18z!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2bd51b18-dea5-42c3-9175-ee3a1271246c_1408x768.png",
+      "wordcount": 1174,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/the-semantic-layer-your-datas-translator"
+      },
+      "topic": "AI tools"
+    },
+    {
+      "id": "i-built-an-growth-intelligence-agent",
+      "title": "I Built an Growth Intelligence Agent That Acts as a Virtual Revenue Analyst — Here’s Everything I Learned",
+      "date": "2026-03-12",
+      "summary": "How I combined LangChain, RAG, MCP tools to build a SaaS Growth Intelligence Agent from scratch (of-course with dummy data)",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!iejR!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe4e1c37d-cbc8-4a21-ad28-8bb471444dc6_1600x838.png",
+      "wordcount": 1675,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/i-built-an-growth-intelligence-agent"
+      },
+      "topic": "AI tools"
+    },
+    {
+      "id": "what-it-actually-takes-to-run-ai",
+      "title": "What It Actually Takes to Run AI Natively Inside a Data Warehouse",
+      "date": "2026-03-10",
+      "summary": "A hands-on look at Snowflake Cortex — the architecture, the demos, and the honest caveats",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!aC6T!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff94addf1-a5f1-4d30-8a3d-ebd28bb32518_1424x752.png",
+      "wordcount": 2134,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/what-it-actually-takes-to-run-ai"
+      },
+      "topic": "AI tools"
+    },
+    {
+      "id": "how-i-built-a-production-grade-real",
+      "title": "How I Built a Production-Grade Real-Time Retail Sales Data Pipeline",
+      "date": "2026-03-09",
+      "summary": "Kafka · Avro · PySpark · Snowflake · dbt · Airflow · Superset · GitHub Actions · Helm",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!JaM2!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc743640b-f7da-404e-8956-5bdd60251cf6_946x702.png",
+      "wordcount": 2423,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/how-i-built-a-production-grade-real"
+      },
+      "topic": "data engineering"
+    },
+    {
+      "id": "how-i-turned-a-traditional-churn",
+      "title": "How I Turned a Traditional Churn Prediction Model into an AI-Powered Decision Copilot",
+      "date": "2026-03-03",
+      "summary": "From Predictive Models to Conversational Intelligence",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!yU9B!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4f2f3328-e94c-47d7-8aeb-3e63248e4b22_1200x896.png",
+      "wordcount": 905,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/how-i-turned-a-traditional-churn"
+      },
+      "topic": "AI tools"
+    },
+    {
+      "id": "how-i-built-a-genai-powered-executive",
+      "title": "How I Built a GenAI-Powered Executive Summary Generator for Marketing Organization's",
+      "date": "2026-02-20",
+      "summary": "My Capstone for Stanford’s AI-Driven Leadership Program",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!VKYY!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fdbb5489d-e9bc-48e5-a874-80f9b6cf4862_3374x970.png",
+      "wordcount": 715,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/how-i-built-a-genai-powered-executive"
+      },
+      "topic": "AI tools"
+    },
+    {
+      "id": "from-dashboards-to-dialogues-what",
+      "title": "From Dashboards to Dialogues: What Building a Simple Chatbot Taught Me About the Future of Analytics",
+      "date": "2026-02-17",
+      "summary": "For most of my career in analytics, I’ve built systems designed for clarity.",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!n1t9!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F75738d0f-2742-4b99-b0ae-439db1a960b6_1400x933.png",
+      "wordcount": 647,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/from-dashboards-to-dialogues-what"
+      },
+      "topic": "AI tools"
+    },
+    {
+      "id": "from-data-driven-to-ai-driven-decision",
+      "title": "From Data-Driven to AI-Driven Decision Making",
+      "date": "2026-02-17",
+      "summary": "Experience Design Builders",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!oaXD!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe2c79dd1-8d40-4232-9a36-ab5d21ad03c2_1362x778.png",
+      "wordcount": 785,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/from-data-driven-to-ai-driven-decision"
+      },
+      "topic": "AI tools"
+    },
+    {
+      "id": "is-metadata-really-the-new-ai-infrastructure",
+      "title": "Is metadata really the new AI infrastructure — or are we oversimplifying the problem?",
+      "date": "2026-02-17",
+      "summary": "There’s growing momentum behind the idea that metadata, not data models, is the foundation for scaling AI.",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!Tosi!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc03b489f-b1bb-4a7a-922d-35cdd921d2a6_1400x933.png",
+      "wordcount": 206,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/is-metadata-really-the-new-ai-infrastructure"
+      },
+      "topic": "AI tools"
+    },
+    {
+      "id": "why-ai-wont-fix-your-messy-metrics",
+      "title": "Why AI Won’t Fix Your Messy Metrics",
+      "date": "2026-02-17",
+      "summary": "(and Might Make Them Worse)",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!DmhB!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd9a41543-6ba0-45d0-82e5-91ab30f9be7b_1400x933.png",
+      "wordcount": 818,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/why-ai-wont-fix-your-messy-metrics"
+      },
+      "topic": "AI tools"
+    },
+    {
+      "id": "ai-driven-analytics-experience-design",
+      "title": "AI Driven Analytics - Experience Design Builders",
+      "date": "2026-02-17",
+      "summary": "Dashboards are dying. AI-native analytics is coming. I write about the transition.",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!DvLI!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F180e2ee5-ee32-48e0-82ff-d3f6a97044bd_1024x608.png",
+      "wordcount": 118,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/ai-driven-analytics-experience-design"
+      },
+      "topic": "AI tools"
+    },
+    {
+      "id": "coming-soon",
+      "title": "Coming soon",
+      "date": "2026-02-17",
+      "summary": "This is Shrikant&#39;s Substack.",
+      "coverImage": null,
+      "wordcount": 3,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/coming-soon"
+      },
+      "topic": "AI tools"
+    }
+  ]
+}

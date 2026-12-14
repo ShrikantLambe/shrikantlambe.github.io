@@ -1,7 +1,8 @@
 // scripts/fetch-writing.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mapSubstackPost, parseMediumRss, publicationFromUrl, inferTopic, matchMediumToSubstack } from './fetch-writing.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { mapSubstackPost, parseMediumRss, publicationFromUrl, inferTopic, matchMediumToSubstack, main } from './fetch-writing.mjs';
 
 test('mapSubstackPost maps the fields the pack specifies', () => {
   const a = mapSubstackPost({ slug: 'foo', title: 'Foo', subtitle: 'Sub', post_date: '2026-12-13T00:00:00Z', wordcount: 1000, cover_image: 'c.png', canonical_url: 'https://x/p/foo', postTags: [{ name: 'Evals' }] });
@@ -34,4 +35,15 @@ test('matchMediumToSubstack sets links.medium and mediumPublication by normalize
   matchMediumToSubstack(substackItems, [{ title: 'hello world', link: 'https://medium.com/codetodeploy/hello-1?source=x' }]);
   assert.equal(substackItems[0].links.medium, 'https://medium.com/codetodeploy/hello-1');
   assert.equal(substackItems[0].mediumPublication, 'CodeToDeploy');
+});
+
+test('main() leaves the existing generated file in place when both Substack sources fail', async () => {
+  const before = existsSync('content/articles.generated.json') ? readFileSync('content/articles.generated.json', 'utf8') : null;
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error('network down'); };
+  const exitCode = await main();
+  globalThis.fetch = originalFetch;
+  assert.equal(exitCode, 0);
+  const after = existsSync('content/articles.generated.json') ? readFileSync('content/articles.generated.json', 'utf8') : null;
+  assert.equal(before, after);
 });
