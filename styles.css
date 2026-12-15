@@ -430,12 +430,32 @@ section.about { padding: 100px 0 80px; border-top: 1px solid var(--line); margin
 
 /* ---- LATEST ---- */
 #latest-section { margin-bottom: 44px; }
-#latest-heading { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
-.latest-eyebrow { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 18px; }
+#latest-heading, #archive-heading { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 8px; }
+.latest-eyebrow, .archive-eyebrow { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 18px; }
 #latest-list { display: flex; flex-direction: column; }
 .series-badge { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: -0.01em; padding: 4px 10px; margin-bottom: 10px; border-radius: 4px; border: 1px solid rgba(var(--accent-rgb),0.35); color: var(--accent); background: var(--bg-1); transition: border-color .18s ease, color .18s ease, transform .18s var(--ease-spring); }
 .series-badge:hover, .series-badge:focus-visible { border-color: var(--accent); color: var(--accent-bright); transform: translateY(-1px); }
 .p-title[href] { display: block; }
+
+/* ---- ARCHIVE ---- */
+#archive-list { display: flex; flex-direction: column; }
+.year-divider { font-family: var(--mono); font-size: 11.5px; color: var(--fg-3); letter-spacing: 0.08em; text-transform: uppercase; padding: 22px 0 8px; }
+.year-divider:first-child { padding-top: 0; }
+.year-divider + .post { border-top: none; padding-top: 0; }
+.archive-empty { color: var(--fg-2); font-size: 14px; padding: 12px 0 24px; }
+/* Expand-on-click: items/dividers past the first 8 are flagged
+   .archive-hidden at render time and simply toggled with display, not an
+   animated max-height — so "Show all" never causes a janky reflow, it
+   just reveals already-laid-out content below the fold. The ID-scoped,
+   two-class selectors here (#archive-list .archive-item.archive-hidden)
+   deliberately out-specificity the single-class .post{display:block} rule
+   above, regardless of source order, so this can't silently lose a
+   cascade fight the way a bare .archive-hidden{display:none} would. */
+#archive-list .archive-item.archive-hidden,
+#archive-list .year-divider.archive-hidden { display: none; }
+#archive-list.expanded .archive-item.archive-hidden,
+#archive-list.expanded .year-divider.archive-hidden { display: block; }
+#archive-show-all { margin-top: 24px; }
 
 /* ---- TIMELINE ---- */
 .timeline { display: flex; flex-direction: column; }
