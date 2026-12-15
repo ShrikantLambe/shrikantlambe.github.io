@@ -29,36 +29,166 @@
 <meta name="twitter:image" content="https://shrikantlambe.github.io/profile.png" />
 <link rel="canonical" href="https://shrikantlambe.github.io/" />
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<link rel="alternate" type="application/rss+xml" title="The Data Brief" href="https://shrikantlambe.substack.com/feed">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2310d47f' rx='4'/><text x='16' y='23' font-family='Arial,sans-serif' font-weight='700' font-size='20' fill='%2308080a' text-anchor='middle'>S</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 
-<!-- Schema.org Person structured data -->
+<!-- Schema.org structured data: Person, Blog (latest articles), and CreativeWorkSeries (newsletter series) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Shrikant Lambe",
-  "jobTitle": "Data-Analytics Engineering Leader",
-  "description": "Data-Analytics Engineering Leader with 15+ years building AI-native data platforms at Workday, Lyft, and Intuitive Surgical.",
-  "url": "https://shrikantlambe.github.io",
-  "email": "shrikantlambe@gmail.com",
-  "image": "https://shrikantlambe.github.io/profile.png",
-  "sameAs": [
-    "https://www.linkedin.com/in/shrikantlambe",
-    "https://github.com/ShrikantLambe",
-    "https://medium.com/@shrikantlambe",
-    "https://shrikantlambe.substack.com"
-  ],
-  "alumniOf": [
-    { "@type": "EducationalOrganization", "name": "Stanford University" },
-    { "@type": "EducationalOrganization", "name": "Cornell University" },
-    { "@type": "EducationalOrganization", "name": "BITS Pilani" }
-  ],
-  "worksFor": { "@type": "Organization", "name": "Intuitive Surgical" },
-  "knowsAbout": ["Analytics Engineering", "Data Engineering", "AI Systems", "LLM", "Snowflake", "Snowflake Cortex", "dbt", "LangChain"]
+  "@graph": [
+    {
+      "@type": "Person",
+      "name": "Shrikant Lambe",
+      "jobTitle": "Data-Analytics Engineering Leader",
+      "description": "Data-Analytics Engineering Leader with 15+ years building AI-native data platforms at Workday, Lyft, and Intuitive Surgical.",
+      "url": "https://shrikantlambe.github.io",
+      "email": "shrikantlambe@gmail.com",
+      "image": "https://shrikantlambe.github.io/profile.png",
+      "sameAs": [
+        "https://www.linkedin.com/in/shrikantlambe",
+        "https://github.com/ShrikantLambe",
+        "https://medium.com/@shrikantlambe",
+        "https://shrikantlambe.substack.com"
+      ],
+      "alumniOf": [
+        { "@type": "EducationalOrganization", "name": "Stanford University" },
+        { "@type": "EducationalOrganization", "name": "Cornell University" },
+        { "@type": "EducationalOrganization", "name": "BITS Pilani" }
+      ],
+      "worksFor": { "@type": "Organization", "name": "Intuitive Surgical" },
+      "knowsAbout": ["Analytics Engineering", "Data Engineering", "AI Systems", "LLM", "Snowflake", "Snowflake Cortex", "dbt", "LangChain"]
+    },
+    {
+      "@type": "Blog",
+      "name": "The Data Brief",
+      "url": "https://shrikantlambe.substack.com",
+      "author": { "@type": "Person", "name": "Shrikant Lambe" },
+      "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Right Answer, Failed Eval: Answer Keys That Can't Go Stale",
+          "url": "https://shrikantlambe.substack.com/p/right-answer-failed-eval-answer-keys",
+          "datePublished": "2026-12-13"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "One Word, Two Metrics: Routing Evals That Keep Your AI Agent on the Right Tools",
+          "url": "https://shrikantlambe.substack.com/p/one-word-two-metrics-routing-evals",
+          "datePublished": "2026-12-11"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Building LoanLens: A Fintech Portfolio Intelligence Platform",
+          "url": "https://shrikantlambe.substack.com/p/building-loanlens-a-fintech-portfolio",
+          "datePublished": "2026-10-26"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Evals for the Semantic Layer Under Your AI Agent: Test the Metric Before the Model",
+          "url": "https://shrikantlambe.substack.com/p/evals-for-the-semantic-layer-under",
+          "datePublished": "2026-10-23"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Garbage In, Perfect Score Out: Why Agent Evals Start With Your Data",
+          "url": "https://shrikantlambe.substack.com/p/garbage-in-perfect-score-out-why",
+          "datePublished": "2026-10-12"
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "A Wrong Number Looks Exactly Like a Right One: Why Your AI Agent Needs Evals Before Launch",
+          "url": "https://shrikantlambe.substack.com/p/a-wrong-number-looks-exactly-like",
+          "datePublished": "2026-10-10"
+        }
+      ]
+    },
+    {
+      "@type": "CreativeWorkSeries",
+      "name": "Building Agentic Evals on Snowflake",
+      "url": "https://shrikantlambe.github.io/series/agentic-evals/",
+      "author": { "@type": "Person", "name": "Shrikant Lambe" },
+      "hasPart": [
+        {
+          "@type": "BlogPosting",
+          "name": "A Wrong Number Looks Exactly Like a Right One: Why Your AI Agent Needs Evals Before Launch",
+          "url": "https://shrikantlambe.substack.com/p/a-wrong-number-looks-exactly-like"
+        },
+        {
+          "@type": "BlogPosting",
+          "name": "Garbage In, Perfect Score Out: Why Agent Evals Start With Your Data",
+          "url": "https://shrikantlambe.substack.com/p/garbage-in-perfect-score-out-why"
+        },
+        {
+          "@type": "BlogPosting",
+          "name": "Evals for the Semantic Layer Under Your AI Agent: Test the Metric Before the Model",
+          "url": "https://shrikantlambe.substack.com/p/evals-for-the-semantic-layer-under"
+        },
+        {
+          "@type": "BlogPosting",
+          "name": "One Word, Two Metrics: Routing Evals That Keep Your AI Agent on the Right Tools",
+          "url": "https://shrikantlambe.substack.com/p/one-word-two-metrics-routing-evals"
+        },
+        {
+          "@type": "BlogPosting",
+          "name": "Right Answer, Failed Eval: Answer Keys That Can't Go Stale",
+          "url": "https://shrikantlambe.substack.com/p/right-answer-failed-eval-answer-keys"
+        }
+      ]
+    },
+    {
+      "@type": "CreativeWorkSeries",
+      "name": "The Semantic Layer, End to End",
+      "url": "https://shrikantlambe.github.io/tdb_semantic_layer_series/",
+      "author": { "@type": "Person", "name": "Shrikant Lambe" },
+      "hasPart": [
+        {
+          "@type": "BlogPosting",
+          "name": "The Semantic Layer: Your Data's Translator for the Real World",
+          "url": "https://shrikantlambe.substack.com/p/the-semantic-layer-your-datas-translator"
+        },
+        {
+          "@type": "BlogPosting",
+          "name": "The Semantic Layer: Why Now?",
+          "url": "https://shrikantlambe.substack.com/p/why-now"
+        },
+        {
+          "@type": "BlogPosting",
+          "name": "The Semantic Layer: Which Flavor Fits?",
+          "url": "https://shrikantlambe.substack.com/p/the-semantic-layer-which-flavor-fits"
+        },
+        {
+          "@type": "BlogPosting",
+          "name": "The Semantic Layer: Define It Once. Mean It Everywhere.",
+          "url": "https://shrikantlambe.substack.com/p/the-semantic-layer-define-it-once"
+        },
+        {
+          "@type": "BlogPosting",
+          "name": "The Semantic Layer: Honest Tool Guide",
+          "url": "https://shrikantlambe.substack.com/p/the-semantic-layer-honest-tool-guide"
+        },
+        {
+          "@type": "BlogPosting",
+          "name": "The Semantic Layer: Let's Build It",
+          "url": "https://shrikantlambe.substack.com/p/the-semantic-layer-lets-build-it"
+        },
+        {
+          "@type": "BlogPosting",
+          "name": "Semantic Layer: Who Owns the Numbers?",
+          "url": "https://shrikantlambe.substack.com/p/semantic-layer-who-owns-the-numbers"
+        },
+        {
+          "@type": "BlogPosting",
+          "name": "The Risk of AI in Your Data Org Isn't the Model",
+          "url": "https://www.linkedin.com/pulse/risk-ai-your-data-org-isnt-model-shrikant-lambe-uhosc/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 
