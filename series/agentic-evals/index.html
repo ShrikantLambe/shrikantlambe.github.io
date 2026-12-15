@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Data Brief · Agentic Evals Series</title>
+<link rel="canonical" href="https://shrikantlambe.github.io/series/agentic-evals/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shrikantlambe.github.io/series/agentic-evals/">
+<meta property="og:title" content="Building Agentic Evals on Snowflake">
+<meta property="og:description" content="How to test a Snowflake Cortex agent you can actually trust in production: data, semantic layer, routing, answer keys, and beyond.">
+<meta property="og:image" content="https://substackcdn.com/image/fetch/$s_!Yskr!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa1060b6b-e66e-4d88-9dbb-00087318df95_1920x1080.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.index-hero{text-align:center;padding:3rem 0 2rem}
+.index-hero h1{font-size:42px;margin-bottom:.5rem}
+.index-hero .subtitle{font-size:20px;max-width:520px;margin:0 auto 1rem}
+.index-brand{font-family:Arial,sans-serif;font-size:12px;font-weight:700;color:#1A56A0;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+.phase-section{margin-bottom:2.25rem}
+.phase-label{font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:3px;display:inline-block;margin-bottom:.75rem}
+.phase-label.concept{background:#EBF1F9;color:#1A56A0}
+.phase-label.design{background:#E2F0D9;color:#1E7145}
+.phase-label.build{background:#FFF8E8;color:#7F4F24}
+.phase-label.scale{background:#FCEBEB;color:#A32D2D}
+.article-link{display:flex;gap:1rem;border:0.5px solid #D8DCE8;border-radius:8px;padding:1.1rem 1.3rem;margin-bottom:.6rem;text-decoration:none;background:#fff;transition:border-color .15s,box-shadow .15s;align-items:flex-start}
+.article-link:hover{border-color:#1A56A0;box-shadow:0 2px 8px rgba(26,86,160,.1)}
+.article-link.concept{border-left:3px solid #1A56A0}
+.article-link.design{border-left:3px solid #1E7145}
+.article-link.build{border-left:3px solid #7F4F24}
+.article-link.scale{border-left:3px solid #A32D2D;opacity:.5;cursor:default;pointer-events:none}
+.art-num{font-family:Arial,sans-serif;font-size:13px;font-weight:700;min-width:28px;padding-top:1px}
+.art-num.concept{color:#1A56A0}
+.art-num.design{color:#1E7145}
+.art-num.build{color:#7F4F24}
+.art-num.scale{color:#A32D2D}
+.art-body{}
+.art-title{font-family:Arial,sans-serif;font-size:15px;font-weight:700;color:#0D1F3C;line-height:1.35;margin-bottom:3px}
+.art-desc{font-family:Arial,sans-serif;font-size:12.5px;color:#888;line-height:1.5;margin-bottom:4px}
+.art-status{font-family:Arial,sans-serif;font-size:11px;font-weight:700}
+.art-status.live{color:#1E7145}
+.art-status.coming{color:#BBB}
+.art-platforms{font-family:Arial,sans-serif;font-size:11px;color:#AAA;margin:-.35rem 0 .9rem 4.3rem}
+.art-platforms a{color:#AAA;text-decoration:underline;text-decoration-color:#DDD}
+.art-platforms a:hover{color:#1A56A0;text-decoration-color:#1A56A0}
+.index-quote{text-align:center;padding:2rem 1.5rem;margin:2rem 0;border-top:0.5px solid #E0E2E8;border-bottom:0.5px solid #E0E2E8}
+.index-quote p{font-size:19px;font-style:italic;color:#0D1F3C;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="nav">
+  <a href="https://shrikantlambe.github.io/#writing">← Back to Writing</a>
+  <span class="nav-series">The Data Brief</span>
+</div>
+<div class="article">
+  <div class="index-hero">
+    <div class="index-brand">The Data Brief · Agentic Evals Series</div>
+    <h1>Building Agentic Evals<br>on Snowflake</h1>
+    <p class="subtitle">How to test a Snowflake Cortex agent you can actually trust in production: data, semantic layer, routing, answer keys, and beyond</p>
+    <p style="font-family:Arial,sans-serif;font-size:13px;color:#999">By Shrikant · 6 issues · In progress · Free</p>
+  </div>
+
+  <div class="tldr">
+    <div class="tldr-label">TL;DR — The case in four lines</div>
+    <div class="tldr-row"><span class="tldr-arrow">→</span><span class="tldr-text"><!-- TODO: owner writes TL;DR --></span></div>
+    <div class="tldr-row"><span class="tldr-arrow">→</span><span class="tldr-text"><!-- TODO: owner writes TL;DR --></span></div>
+    <div class="tldr-row"><span class="tldr-arrow">→</span><span class="tldr-text"><!-- TODO: owner writes TL;DR --></span></div>
+    <div class="tldr-row"><span class="tldr-arrow">→</span><span class="tldr-text"><!-- TODO: owner writes TL;DR --></span></div>
+  </div>
+
+  <div class="how-to-use">
+    <div class="how-label">How to use this guide</div>
+    <div class="how-row"><span class="how-icon">Why</span><span class="how-text">Read Part 1 first. It makes the case for evals before launch and sets up the architecture everything else builds on.</span></div>
+    <div class="how-row"><span class="how-icon">Foundation</span><span class="how-text">Parts 2 and 3 cover the layers underneath the agent — your data and the semantic views it queries — and why you test those before the agent itself.</span></div>
+    <div class="how-row"><span class="how-icon">Agent behavior</span><span class="how-text">Parts 4 and 5 cover the agent's own behavior: whether it routes to the right tools, and whether its answer keys are still accurate.</span></div>
+    <div class="how-row"><span class="how-icon">Operate</span><span class="how-text">Part 6 covers what happens after launch — the release loop that keeps evals meaningful as the agent, the data, and the questions people ask all keep changing.</span></div>
+  </div>
+
+  <hr>
+
+  <div class="phase-section">
+    <span class="phase-label concept">Why — The case for evals</span>
+    <a class="article-link concept" href="https://shrikantlambe.substack.com/p/a-wrong-number-looks-exactly-like">
+      <span class="art-num concept">#1</span>
+      <div class="art-body">
+        <div class="art-title">A Wrong Number Looks Exactly Like a Right One: Why Your AI Agent Needs Evals Before Launch</div>
+        <div class="art-desc">Why evals come first, the architecture that makes them work, and a process you can start this week.</div>
+        <span class="art-status live">✓ Published · Start here</span>
+      </div>
+    </a>
+    <div class="art-platforms">Also on: <a href="https://pub.towardsai.net/a-wrong-number-looks-exactly-like-a-right-one-why-your-ai-agent-needs-evals-before-launch-eb86c568de28">Medium</a> · <a href="https://www.linkedin.com/pulse/wrong-number-looks-exactly-like-right-one-why-your-ai-shrikant-lambe-luebc/">LinkedIn</a></div>
+  </div>
+
+  <div class="phase-section">
+    <span class="phase-label design">Foundation — Data and the semantic layer</span>
+    <a class="article-link design" href="https://shrikantlambe.substack.com/p/garbage-in-perfect-score-out-why">
+      <span class="art-num design">#2</span>
+      <div class="art-body">
+        <div class="art-title">Garbage In, Perfect Score Out: Why Agent Evals Start With Your Data</div>
+        <div class="art-desc">Why the first eval you write should test the data, not the agent, and how to wire data checks in before anything else.</div>
+        <span class="art-status live">✓ Published · Read this before you touch the agent</span>
+      </div>
+    </a>
+    <div class="art-platforms">Also on: <a href="https://medium.com/codetodeploy/garbage-in-perfect-score-out-why-agent-evals-start-with-your-data-1535a25725c0">Medium</a> · <a href="https://www.linkedin.com/pulse/garbage-perfect-score-out-why-agent-evals-start-your-data-lambe-tc8kc/">LinkedIn</a></div>
+    <a class="article-link design" href="https://shrikantlambe.substack.com/p/evals-for-the-semantic-layer-under">
+      <span class="art-num design">#3</span>
+      <div class="art-body">
+        <div class="art-title">Evals for the Semantic Layer Under Your AI Agent: Test the Metric Before the Model</div>
+        <div class="art-desc">Why the semantic view is a contract, and how to test governed metrics directly before any agent touches them.</div>
+        <span class="art-status live">✓ Published · Test the metric before the model</span>
+      </div>
+    </a>
+    <div class="art-platforms">Also on: <a href="https://medium.com/data-science-collective/evals-for-the-semantic-layer-under-your-ai-agent-test-the-metric-before-the-model-c9d5587895b4">Medium</a> · <a href="https://www.linkedin.com/pulse/evals-semantic-layer-under-your-ai-agent-test-metric-before-lambe-rolvc/">LinkedIn</a></div>
+  </div>
+
+  <div class="phase-section">
+    <span class="phase-label build">Agent behavior — Routing and answer keys</span>
+    <a class="article-link build" href="https://shrikantlambe.substack.com/p/one-word-two-metrics-routing-evals">
+      <span class="art-num build">#4</span>
+      <div class="art-body">
+        <div class="art-title">One Word, Two Metrics: Routing Evals That Keep Your AI Agent on the Right Tools</div>
+        <div class="art-desc">Why a Cortex agent's instructions and tool descriptions are code, and how to write routing rules you can test.</div>
+        <span class="art-status live">✓ Published · Routing rules you can test</span>
+      </div>
+    </a>
+    <div class="art-platforms">Also on: <a href="https://pub.towardsai.net/one-word-two-metrics-routing-evals-that-keep-your-ai-agent-on-the-right-tool-33d3d9696ae7">Medium</a> · <a href="https://www.linkedin.com/pulse/one-word-two-metrics-routing-evals-keep-your-ai-agent-shrikant-lambe-hut5c/">LinkedIn</a></div>
+    <a class="article-link build" href="https://shrikantlambe.substack.com/p/right-answer-failed-eval-answer-keys">
+      <span class="art-num build">#5</span>
+      <div class="art-body">
+        <div class="art-title">Right Answer, Failed Eval: Answer Keys That Can't Go Stale</div>
+        <div class="art-desc">Your agent can be right and still fail the test when the answer key was typed in weeks ago. How to build answer keys that stay current.</div>
+        <span class="art-status live">✓ Published · Answer keys that stay current</span>
+      </div>
+    </a>
+    <div class="art-platforms">Also on: <a href="https://medium.com/codetodeploy/right-answer-failed-eval-answer-keys-that-cant-go-stale-cfc6b03de1f3">Medium</a> · <a href="https://www.linkedin.com/pulse/right-answer-failed-eval-keys-cant-go-stale-shrikant-lambe-qejyc/">LinkedIn</a></div>
+  </div>
+
+  <div class="phase-section">
+    <span class="phase-label scale">Operate — The release loop</span>
+    <div class="article-link scale">
+      <span class="art-num scale">#6</span>
+      <div class="art-body">
+        <div class="art-title">Passing Once Proves Nothing: The Release Loop for AI Agent Evals</div>
+        <div class="art-desc">What happens after launch, and the release loop that keeps evals meaningful as the agent and the data underneath it change.</div>
+        <span class="art-status coming">coming soon</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="update-log">
+    <div class="update-label">Update log</div>
+    <div class="update-row"><span class="update-date">Dec 13, 2026</span><span class="update-text">Added Part 5 — Right Answer, Failed Eval: Answer Keys That Can't Go Stale</span></div>
+    <div class="update-row"><span class="update-date">Dec 11, 2026</span><span class="update-text">Added Part 4 — One Word, Two Metrics: Routing Evals That Keep Your AI Agent on the Right Tools</span></div>
+    <div class="update-row"><span class="update-date">Oct 23, 2026</span><span class="update-text">Added Part 3 — Evals for the Semantic Layer Under Your AI Agent</span></div>
+    <div class="update-row"><span class="update-date">Oct 12, 2026</span><span class="update-text">Added Part 2 — Garbage In, Perfect Score Out</span></div>
+    <div class="update-row"><span class="update-date">Oct 10, 2026</span><span class="update-text">Series launched alongside Part 1 — A Wrong Number Looks Exactly Like a Right One</span></div>
+  </div>
+
+  <div class="article-footer">
+    <div class="footer-brand">The Data Brief</div>
+    <div class="footer-tag">Strategy. Data. Decisions. · Free · Every Tuesday</div>
+  </div>
+</div>
+</body>
+</html>
