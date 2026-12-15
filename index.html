@@ -1830,7 +1830,12 @@
     computeSnapSections();
   }
 
-  const chips = [...document.querySelectorAll('.chip')];
+  // Scoped to #work: a bare '.chip' here would also match any other
+  // .chip-styled control added elsewhere on the page (e.g. the Writing
+  // section's Archive filter chips and its "Show all" button, which reuse
+  // this same visual class) and wrongly wire them into this section's own
+  // filter/localStorage logic.
+  const chips = [...document.querySelectorAll('#work .chip')];
   function setActiveChip(target) {
     chips.forEach(c => {
       const isActive = c === target;
