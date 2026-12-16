@@ -1,0 +1,94 @@
+{
+  "series": [
+    {
+      "id": "agentic-evals",
+      "title": "Building Agentic Evals on Snowflake",
+      "shortTitle": "Agentic Evals",
+      "promise": "How to test a Snowflake Cortex agent you can actually trust in production: data, semantic layer, routing, answer keys, and beyond.",
+      "plannedParts": 6,
+      "status": "in-progress",
+      "order": 1,
+      "accent": "primary",
+      "stages": [
+        {
+          "label": "Why",
+          "parts": [
+            1
+          ]
+        },
+        {
+          "label": "Foundation",
+          "parts": [
+            2,
+            3
+          ]
+        },
+        {
+          "label": "Agent behavior",
+          "parts": [
+            4,
+            5
+          ]
+        },
+        {
+          "label": "Operate",
+          "parts": [
+            6
+          ]
+        }
+      ],
+      "upcoming": [
+        {
+          "part": 6,
+          "title": "Passing Once Proves Nothing: The Release Loop for AI Agent Evals",
+          "eta": null
+        }
+      ],
+      "detectPattern": "Part (\\d+) of (\\d+)\\s*:\\s*Building Agentic Evals on Snowflake",
+      "hubPath": "/series/agentic-evals/"
+    },
+    {
+      "id": "semantic-layer",
+      "title": "The Semantic Layer, End to End",
+      "shortTitle": "Semantic Layer",
+      "promise": "From concept to production: understand, design, build and govern a semantic layer, and why AI makes it unavoidable.",
+      "plannedParts": 8,
+      "status": "complete",
+      "order": 2,
+      "accent": "secondary",
+      "stages": [
+        {
+          "label": "Concept",
+          "parts": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "Design",
+          "parts": [
+            3,
+            4
+          ]
+        },
+        {
+          "label": "Build",
+          "parts": [
+            5,
+            6
+          ]
+        },
+        {
+          "label": "Scale",
+          "parts": [
+            7,
+            8
+          ]
+        }
+      ],
+      "upcoming": [],
+      "detectPattern": "Part (\\d+) of (\\d+)\\s*:\\s*The Semantic Layer",
+      "hubPath": "/tdb_semantic_layer_series/index.html"
+    }
+  ]
+}

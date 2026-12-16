@@ -12,7 +12,7 @@ Source for [shrikantlambe.github.io](https://shrikantlambe.github.io), a single-
 
 ## Local preview
 
-Open `index.html` directly in a browser — no server required.
+Open `index.html` directly in a browser — no server required, except to preview the Writing section (`#writing`), which loads its content via `fetch()` and so is blocked under `file://`. For that section specifically, run `python3 -m http.server` from the repo root and open `http://localhost:8000/` instead. See `docs/WRITING.md` for details.
 
 ## Deploy
 

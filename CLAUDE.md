@@ -8,11 +8,11 @@ A static single-page portfolio website hosted on GitHub Pages (`shrikantlambe.gi
 
 ## Development Workflow
 
-**Local preview:** Open `index.html` directly in a browser — no server needed.
+**Local preview:** Open `index.html` directly in a browser — no server needed, *except* to preview the Writing section (`#writing`). That section loads `content/articles.json`, `content/articles.generated.json`, and `content/series.json` via `fetch()`, which browsers block under `file://`. To see Writing-section changes, serve the repo root over HTTP first (`python3 -m http.server` from the repo root, then open `http://localhost:8000/`). See `docs/WRITING.md` for the full data model.
 
 **Deploy:** `git push origin main` — GitHub Pages auto-deploys on push. The site is also mirrored on Vercel (Vercel Speed Insights is loaded from `/_vercel/speed-insights/script.js`), so Vercel deployments happen automatically on push as well.
 
-There is no build step, no `package.json`, and no CI/CD pipeline.
+The deployed site itself still has no build step. But a nightly GitHub Action (`.github/workflows/refresh-writing.yml`) now exists, scoped entirely to refreshing Writing-section content — it fetches new posts and writes `content/articles.generated.json`. That Action has its own `scripts/`-local `package.json`/`package-lock.json`, used only by the Action and never by the deployed site. So "no build step, no `package.json`, no CI/CD pipeline" is no longer accurate for the repo as a whole — it's still true of the site's own deployment path, with this one additive, content-only exception.
 
 ## Visual QA Workflow
 
@@ -36,6 +36,8 @@ This exists because of two real bugs shipped in this project before Playwright w
 
 **`projects.json`** stores project metadata (title, GitHub link, live link, article links, tech stack). This file is not parsed at runtime — the HTML project cards are hardcoded to match it. When adding or editing a project, update both `projects.json` and the corresponding card in `index.html` to keep them in sync.
 
+**`content/articles.json`** (plus `content/articles.generated.json` and `content/series.json`) is the opposite convention from `projects.json`: it *is* parsed at runtime, via `fetch()` in the browser (see `lib/writing-data.js` and `lib/writing-render.js`). There's no hardcoded HTML to keep in sync — editing the JSON is the whole change. These are sibling data files with deliberately opposite conventions (one static-and-hardcoded, one fetched-and-rendered), not an inconsistency. See `docs/WRITING.md` for the full data model and maintenance workflow.
+
 ## Files
 
 - `index.html` — main portfolio page (~1522 lines)
@@ -44,6 +46,12 @@ This exists because of two real bugs shipped in this project before Playwright w
 - `sitemap.xml`, `robots.txt` — SEO assets; update `sitemap.xml` when adding new pages
 - `Shrikant_Lambe_Resume.pdf` — linked from the nav CTA and hero; replace in-place to update
 - `tdb_semantic_layer_series/` — self-contained sub-site ("The Data Brief" newsletter series); has its own `index.html`, `style.css`, and `article1.html`–`article6.html`. Reuses the same dark `:root` color tokens as the main site (visually consistent) but the CSS files are independent — the sub-site loads only `tdb_semantic_layer_series/style.css`, not the root `styles.css`. The index page applies a few light card overrides inline; article pages are full dark theme. Linked from the Writing section of `index.html` ("Read the Semantic Layer series") and listed in `sitemap.xml`, but has **no GA4 or Vercel Speed Insights tags** — unlike every other HTML file in the repo (see Conventions below).
+- `content/` — Writing-section data: `articles.json` (hand-maintained, parsed at runtime), `articles.generated.json` (written nightly by the Action, parsed at runtime), `series.json` (hand-maintained, parsed at runtime). See `docs/WRITING.md`.
+- `lib/` — `writing-data.js` (dual Node/browser data module: merging, series/latest/archive views — no DOM access) and `writing-render.js` (browser-only DOM rendering for the Writing section). Both are loaded by `index.html` via `<script defer>`.
+- `scripts/` — Node scripts for maintaining Writing-section content (`fetch-writing.mjs`, `link-check.mjs`, `validate-content.mjs`, each with a `.test.mjs`) and their own `package.json`/`package-lock.json`. Only `fetch-writing.mjs` is invoked by `.github/workflows/refresh-writing.yml`; `link-check.mjs` and `validate-content.mjs` are standalone, manual-run tools that no workflow calls. Scoped entirely to content maintenance; never loaded by the deployed site.
+- `series/` — `agentic-evals/index.html` + `style.css`, a standalone series hub page, same independent-CSS convention as `tdb_semantic_layer_series/`.
+- `.github/workflows/refresh-writing.yml` — the nightly GitHub Action that runs `scripts/fetch-writing.mjs` and commits `content/articles.generated.json` if it changed.
+- `docs/WRITING.md` — maintenance doc for the Writing section's data model (automatic refresh, adding posts/series by hand, local-preview caveat).
 
 ## Content Sections (in order)
 

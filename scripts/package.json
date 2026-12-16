@@ -1,0 +1,8 @@
+{
+  "name": "writing-fetcher",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "fast-xml-parser": "^4"
+  }
+}
