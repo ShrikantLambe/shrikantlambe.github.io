@@ -1748,7 +1748,18 @@
   // or may 404/network-fail — tolerate that the same way Task 2's data layer
   // already tolerates an empty generated list, rather than letting the raw
   // fetch() rejection go unhandled.
-  (function () {
+  //
+  // NOTE: the `defer` attribute above does nothing — browsers only honor
+  // `defer` on external `<script src="...">` tags, never on inline script
+  // bodies, so this block would otherwise run synchronously during HTML
+  // parsing, before the external `<script defer src="lib/writing-data.js">`
+  // and `lib/writing-render.js` tags above have necessarily executed
+  // (relying only on fetch() usually being slower than script load, which
+  // is not guaranteed — see the final-review fix-brief's I1 for the
+  // reproduction). Wrapping the whole body in a `DOMContentLoaded` listener
+  // fixes this correctly: the spec guarantees all deferred scripts run, in
+  // source order, before `DOMContentLoaded` fires.
+  document.addEventListener('DOMContentLoaded', () => {
     function renderWritingSection() {
       Promise.all([
         fetch('content/articles.json').then((r) => r.json()),
@@ -1793,20 +1804,22 @@
         });
     }
     renderWritingSection();
-  })();
+  });
 </script>
 <script>
-  // Scroll progress bar (rAF-throttled, cached scrollHeight, zero-guarded)
+  // Scroll progress bar (rAF-throttled, zero-guarded). scrollHeight is
+  // recomputed inside the rAF callback on every tick rather than cached
+  // once at load — the Writing section renders asynchronously after its
+  // own fetch() calls resolve and adds a few thousand px to the page, so a
+  // value cached at load time would go stale and the bar would reach 100%
+  // well short of the real bottom of the page.
   const scrollBar = document.getElementById('scroll-bar');
-  let scrollable = document.documentElement.scrollHeight - window.innerHeight;
-  window.addEventListener('resize', () => {
-    scrollable = document.documentElement.scrollHeight - window.innerHeight;
-  }, { passive: true });
   let scrollTicking = false;
   window.addEventListener('scroll', () => {
     if (scrollTicking) return;
     scrollTicking = true;
     requestAnimationFrame(() => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       scrollBar.style.width = (scrollable > 0 ? (window.scrollY / scrollable * 100) : 0) + '%';
       scrollTicking = false;
     });
@@ -2025,11 +2038,19 @@
     }
   }
 
-  // Track outbound clicks for GA4
-  document.querySelectorAll('a[target="_blank"], a[download]').forEach(a => {
-    a.addEventListener('click', () => {
-      gtag('event', 'click', { event_category: a.download ? 'resume_download' : 'outbound', event_label: a.href });
-    });
+  // Track outbound clicks for GA4 — delegated on `document` rather than
+  // attached per-element at load time, because the Writing section's
+  // article/series/platform links don't exist in the DOM yet at load time
+  // (they're rendered later, after that section's own async fetch()
+  // resolves — see the Writing bootstrap script above), so a one-time
+  // querySelectorAll() here would permanently miss all of them. A single
+  // delegated listener instead matches on every click as it bubbles up,
+  // which also correctly covers the card-body-click-forwards-to-title
+  // `.click()` case (a real click event still bubbles to `document`).
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[target="_blank"], a[download]');
+    if (!a) return;
+    gtag('event', 'click', { event_category: a.download ? 'resume_download' : 'outbound', event_label: a.href });
   });
 
   // Cursor-reactive spotlight glow on project/credential cards (pointer devices only)
