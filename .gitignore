@@ -9,12 +9,10 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Internal planning docs — keep local, don't ship to GitHub Pages
-portfolio_revamp_brief.md
-Portfolio Redesign Prompt Pack — shrikantlambe.vercel.app.md
-Shrikant_Lambe_Technical_Portfolio_Second_Pass_Review.docx
-DATA_BRIEF_PROMPT_PACK.md
-design.md
+# Internal planning docs — retired ones live in archive/, in-progress
+# subagent-driven-development scratch lives in docs/superpowers/; neither
+# ships to GitHub Pages
+archive/
 docs/superpowers/
 
 # Unused / orphaned profile images (keep canonical: profile.png, profile-sm.png)
