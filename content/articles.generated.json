@@ -1,6 +1,20 @@
 {
-  "generated_at": "2026-12-14T21:59:11.121Z",
+  "generated_at": "2026-12-26T18:38:58.936Z",
   "articles": [
+    {
+      "id": "passing-once-proves-nothing-the-release",
+      "title": "Passing Once Proves Nothing: The Release Loop for AI Agent Evals",
+      "date": "2026-12-21",
+      "summary": "Part 6 of 6: Building Agentic Evals on Snowflake. What the native metrics measure, why one passing run isn't enough to ship, and how to connect every check in this series into a release process.",
+      "coverImage": "https://substackcdn.com/image/fetch/$s_!UZY_!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F67c05201-6901-4f53-a31b-01b5d60d9273_1920x1080.png",
+      "wordcount": 1449,
+      "links": {
+        "substack": "https://shrikantlambe.substack.com/p/passing-once-proves-nothing-the-release",
+        "medium": "https://medium.com/@shrikantlambe/passing-once-proves-nothing-the-release-loop-for-ai-agent-evals-f46af14c318d"
+      },
+      "mediumPublication": null,
+      "topic": "evals"
+    },
     {
       "id": "right-answer-failed-eval-answer-keys",
       "title": "Right Answer, Failed Eval: Answer Keys That Can't Go Stale",
@@ -145,10 +159,8 @@
       "coverImage": "https://substackcdn.com/image/fetch/$s_!ubat!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8f1912f2-b4a6-4aec-980b-ac5849424ff5_1680x877.png",
       "wordcount": 2079,
       "links": {
-        "substack": "https://shrikantlambe.substack.com/p/semantic-layer-who-owns-the-numbers",
-        "medium": "https://medium.com/codetodeploy/semantic-layer-who-owns-the-numbers-08fba0408f4e"
+        "substack": "https://shrikantlambe.substack.com/p/semantic-layer-who-owns-the-numbers"
       },
-      "mediumPublication": "CodeToDeploy",
       "topic": "data engineering"
     },
     {
